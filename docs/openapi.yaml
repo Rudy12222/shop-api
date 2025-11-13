@@ -1,0 +1,217 @@
+openapi: 3.0.3
+info:
+  title: Shop API
+  description: REST-API für Produkte und Kategorien mit JWT-Authentifizierung
+  version: 1.0.0
+  contact:
+    name: Anwar
+    email: anwar.subingen@gmail.com
+
+servers:
+  - url: http://localhost/shop-api
+    description: Lokaler XAMPP-Server
+
+paths:
+  /auth/login:
+    post:
+      summary: Benutzer authentifizieren und JWT erhalten
+      tags:
+        - Authentifizierung
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  example: admin
+                password:
+                  type: string
+                  example: admin123
+              required:
+                - username
+                - password
+      responses:
+        "200":
+          description: Erfolgreich authentifiziert
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  token:
+                    type: string
+                    example: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...
+                  message:
+                    type: string
+                    example: Login erfolgreich
+        "401":
+          description: Ungültige Zugangsdaten
+
+  /products:
+    get:
+      summary: Alle Produkte abrufen
+      tags:
+        - Produkte
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Liste aller Produkte
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+    post:
+      summary: Neues Produkt erstellen
+      tags:
+        - Produkte
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductInput"
+      responses:
+        "201":
+          description: Produkt erstellt
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  product_id:
+                    type: integer
+                    example: 3
+                  message:
+                    type: string
+                    example: Produkt erstellt
+
+  /products/{id}:
+    get:
+      summary: Einzelnes Produkt abrufen
+      tags:
+        - Produkte
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Produkt gefunden
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+        "404":
+          description: Produkt nicht gefunden
+    put:
+      summary: Produkt aktualisieren
+      tags:
+        - Produkte
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductInput"
+      responses:
+        "200":
+          description: Produkt aktualisiert
+        "404":
+          description: Produkt nicht gefunden
+    delete:
+      summary: Produkt löschen
+      tags:
+        - Produkte
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Produkt gelöscht
+        "404":
+          description: Produkt nicht gefunden
+
+  /categories:
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    Product:
+      type: object
+      properties:
+        product_id:
+          type: integer
+          example: 1
+        sku:
+          type: string
+          example: SKU001
+        name:
+          type: string
+          example: Gaming Laptop
+        price:
+          type: number
+          format: decimal
+          example: 1299.99
+        stock:
+          type: integer
+          example: 5
+        category_name:
+          type: string
+          example: Elektronik
+
+    ProductInput:
+      type: object
+      properties:
+        sku:
+          type: string
+          example: SKU003
+        name:
+          type: string
+          example: Maus
+        price:
+          type: number
+          format: decimal
+          example: 29.99
+        stock:
+          type: integer
+          example: 10
+        id_category:
+          type: integer
+          nullable: true
+          example: 1
