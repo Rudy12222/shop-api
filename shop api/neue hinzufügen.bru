@@ -1,0 +1,31 @@
+meta {
+  name: neue hinzufügen
+  type: http
+  seq: 5
+}
+
+post {
+  url: http://localhost/shop-api/api/products
+  body: json
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6ImFkbWluIiwiZXhwIjoxNzYzMTQ3Njk0fQ.4YBEvRNhDaTc6PTm1TH8fvc0VxGkTPtOkfiXXY1O7a4
+}
+
+body:json {
+  {
+    "sku": "LAPTOP-2024",
+    "name": "Spongebob schwert",
+    "description": "cool schwert",
+    "price": 99999,
+    "stock": 500,
+    "id_category": 1
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

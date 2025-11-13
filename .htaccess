@@ -1,4 +1,11 @@
 RewriteEngine On
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(.*)$ index.php [QSA,L]
+
+# API-Endpoints (diese haben Vorrang!)
+RewriteRule ^api/products$ api/products.php [L]
+RewriteRule ^api/products/([0-9]+)$ api/product.php?id=$1 [L]
+RewriteRule ^api/categories$ api/categories.php [L]
+RewriteRule ^api/categories/([0-9]+)$ api/category.php?id=$1 [L]
+
+# Auth
+RewriteRule ^auth/login$ auth/login.php [L]
+

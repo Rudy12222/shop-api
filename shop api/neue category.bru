@@ -1,0 +1,20 @@
+meta {
+  name: neue category
+  type: http
+  seq: 6
+}
+
+post {
+  url: http://localhost/shop-api/api/categories
+  body: json
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6ImFkbWluIiwiZXhwIjoxNzYzMTQ3Njk0fQ.4YBEvRNhDaTc6PTm1TH8fvc0VxGkTPtOkfiXXY1O7a4
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

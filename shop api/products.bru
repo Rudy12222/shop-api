@@ -1,0 +1,29 @@
+meta {
+  name: products
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost/shop-api/products
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "success": true,
+    "token": "eyJ0eXAiOiJKV1Qi...",
+    "message": "Login erfolgreich"
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

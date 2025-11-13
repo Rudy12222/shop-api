@@ -1,0 +1,20 @@
+meta {
+  name: loginn
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost/shop-api/auth/login
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {"username": "admin", "password": "password"}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
