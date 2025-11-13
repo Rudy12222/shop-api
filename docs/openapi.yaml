@@ -59,7 +59,7 @@ paths:
       tags:
         - Produkte
       security:
-        - bearerAuth: []
+        - bearerAuth: [] # JWT-Authentifizierung erforderlich
       responses:
         "200":
           description: Liste aller Produkte
@@ -74,7 +74,7 @@ paths:
       tags:
         - Produkte
       security:
-        - bearerAuth: []
+        - bearerAuth: [] # JWT-Authentifizierung erforderlich
       requestBody:
         required: true
         content:
@@ -105,7 +105,7 @@ paths:
       tags:
         - Produkte
       security:
-        - bearerAuth: []
+        - bearerAuth: [] # JWT-Authentifizierung erforderlich
       parameters:
         - name: id
           in: path
@@ -126,7 +126,7 @@ paths:
       tags:
         - Produkte
       security:
-        - bearerAuth: []
+        - bearerAuth: [] # JWT-Authentifizierung erforderlich
       parameters:
         - name: id
           in: path
@@ -149,7 +149,7 @@ paths:
       tags:
         - Produkte
       security:
-        - bearerAuth: []
+        - bearerAuth: [] # JWT-Authentifizierung erforderlich
       parameters:
         - name: id
           in: path
